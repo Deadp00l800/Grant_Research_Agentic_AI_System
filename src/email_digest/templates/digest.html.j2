@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cues for Cancer — Daily Grant Digest</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f4f7; font-family:Arial, Helvetica, sans-serif; color:#333333;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f7; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:8px; overflow:hidden;">
+
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#6a1b9a; padding:24px 32px;" align="center">
+              <h1 style="color:#ffffff; margin:0; font-size:22px;">Cues for Cancer</h1>
+              <p style="color:#e1bee7; margin:4px 0 0; font-size:14px;">Daily Grant Research Digest — {{ report_date }}</p>
+            </td>
+          </tr>
+
+          <!-- Summary stats -->
+          <tr>
+            <td style="padding:20px 32px;">
+              <p style="font-size:15px; margin:0 0 8px;">
+                <strong>{{ new_grants_count }}</strong> new grant{{ '' if new_grants_count == 1 else 's' }} found today:
+              </p>
+              <ul style="font-size:14px; margin:0; padding-left:20px;">
+                <li><strong>{{ tier1_count }}</strong> Tier 1 (Immediate Apply)</li>
+                <li><strong>{{ tier2_count }}</strong> Tier 2 (Strong Match — Monitor)</li>
+              </ul>
+            </td>
+          </tr>
+
+          {% if tier1_grants %}
+          <!-- Tier 1 -->
+          <tr>
+            <td style="padding:0 32px;">
+              <h2 style="font-size:17px; color:#6a1b9a; border-bottom:2px solid #6a1b9a; padding-bottom:6px;">
+                Tier 1 — Immediate Apply
+              </h2>
+            </td>
+          </tr>
+          {% for g in tier1_grants %}
+          <tr>
+            <td style="padding:12px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e0e0e0; border-radius:6px;">
+                <tr>
+                  <td style="padding:14px;">
+                    <a href="{{ g.application_url }}" style="font-size:16px; font-weight:bold; color:#6a1b9a; text-decoration:none;">{{ g.title }}</a>
+                    <p style="margin:6px 0 0; font-size:13px; color:#666;"><strong>Funder:</strong> {{ g.funder }}</p>
+                    <p style="margin:2px 0 0; font-size:13px; color:#666;"><strong>Amount:</strong> {{ g.amount_display }}</p>
+                    <p style="margin:2px 0 0; font-size:13px;">
+                      <strong>Deadline:</strong>
+                      <span style="{{ 'color:#d32f2f; font-weight:bold;' if g.deadline_urgent else 'color:#666;' }}">{{ g.deadline_display }}</span>
+                    </p>
+                    <p style="margin:2px 0 0; font-size:13px; color:#666;"><strong>Relevance Score:</strong> {{ g.score }}/100</p>
+                    <p style="margin:8px 0 0; font-size:13px; color:#444;">{{ g.summary }}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endfor %}
+          {% endif %}
+
+          {% if tier2_grants %}
+          <!-- Tier 2 -->
+          <tr>
+            <td style="padding:8px 32px 0;">
+              <h2 style="font-size:17px; color:#8e24aa; border-bottom:2px solid #8e24aa; padding-bottom:6px;">
+                Tier 2 — Strong Match
+              </h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 32px 16px;">
+              <ul style="font-size:13px; margin:0; padding-left:20px; color:#444;">
+                {% for g in tier2_grants %}
+                <li style="margin-bottom:6px;">
+                  <a href="{{ g.application_url }}" style="color:#8e24aa; text-decoration:none; font-weight:bold;">{{ g.title }}</a>
+                  — {{ g.funder }} | {{ g.amount_display }} |
+                  Deadline: <span style="{{ 'color:#d32f2f; font-weight:bold;' if g.deadline_urgent else '' }}">{{ g.deadline_display }}</span>
+                  | Score: {{ g.score }}/100
+                </li>
+                {% endfor %}
+              </ul>
+            </td>
+          </tr>
+          {% endif %}
+
+          {% if new_grants_count == 0 %}
+          <tr>
+            <td style="padding:20px 32px;">
+              <p style="font-size:14px; color:#666;">No new grants matched our relevance criteria today. We'll keep watching.</p>
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f4f4f7; padding:18px 32px; font-size:12px; color:#999; text-align:center;">
+              <p style="margin:0;">Cues for Cancer · Norfolk, VA · 501(c)(3) Nonprofit</p>
+              <p style="margin:4px 0 0;">System status: OK · Generated automatically at {{ generated_at }}</p>
+              <p style="margin:4px 0 0;">To manage alert preferences, contact your system administrator.</p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Data & logs (runtime artifacts — never committed)
+data/*.db
+data/*.db-journal
+data/session_state.json
+data/digest_preview.html
+logs/*.log
+logs/*.log.*
+
+# Keep folder structure
+!data/.gitkeep
+!logs/.gitkeep
+
+# OS
+.DS_Store

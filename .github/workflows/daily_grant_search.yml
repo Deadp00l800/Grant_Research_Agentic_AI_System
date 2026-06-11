@@ -1,0 +1,63 @@
+name: Daily Grant Research
+
+on:
+  schedule:
+    # 06:00 America/New_York = 10:00 UTC (EST) / 11:00 UTC (EDT).
+    # GitHub Actions cron is UTC and does not adjust for DST, so this runs
+    # at 10:00 UTC year-round (effectively 5:00 AM ET during EDT).
+    # Adjust as needed, or trigger manually via workflow_dispatch.
+    - cron: "0 10 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  run-grant-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Restore grant database and session state
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/grants.db
+            data/session_state.json
+          key: grant-research-data-${{ github.run_id }}
+          restore-keys: |
+            grant-research-data-
+
+      - name: Run grant research pipeline
+        env:
+          GRANTWATCH_EMAIL: ${{ secrets.GRANTWATCH_EMAIL }}
+          GRANTWATCH_PASSWORD: ${{ secrets.GRANTWATCH_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_USE_TLS: "true"
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          DRY_RUN: "false"
+          PLAYWRIGHT_HEADLESS: "true"
+        run: python main.py
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grant-research-logs
+          path: logs/
+          retention-days: 30
