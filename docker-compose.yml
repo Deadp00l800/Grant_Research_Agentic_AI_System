@@ -1,0 +1,13 @@
+services:
+  grant-research:
+    build: .
+    container_name: cues-for-cancer-grant-research
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist the SQLite database, session state, and logs across restarts.
+      - ./data:/app/data
+      - ./logs:/app/logs
+    # Run the APScheduler daemon (daily 6:00 AM ET). For a one-off run:
+    #   docker compose run --rm grant-research python main.py
