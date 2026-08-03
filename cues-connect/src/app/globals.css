@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  /* Cues For Cancer brand palette */
+  --stage-purple: #6b3fa0;
+  --lavender-mist: #c4a8e0;
+  --champagne-gold: #d4b896;
+  --soft-curtain: #faf7ff;
+  --velvet-night: #2b1f3b;
+  --mid-gray: #6b6b7b;
+  --border-rule: #ddd6f0;
+
+  --background: var(--soft-curtain);
+  --foreground: var(--velvet-night);
+}
+
+@theme inline {
+  --color-stage-purple: var(--stage-purple);
+  --color-lavender-mist: var(--lavender-mist);
+  --color-champagne-gold: var(--champagne-gold);
+  --color-soft-curtain: var(--soft-curtain);
+  --color-velvet-night: var(--velvet-night);
+  --color-mid-gray: var(--mid-gray);
+  --color-border-rule: var(--border-rule);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-lato);
+  --font-accent: var(--font-cormorant);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), serif;
+}
